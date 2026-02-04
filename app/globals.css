@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Darker green palette */
+  --color-bg: #f0f7f4;
+  --color-surface: #ffffff;
+  --color-text: #0f2922;
+  --color-text-muted: #3d5c52;
+  --color-accent: #14532d;
+  --color-accent-muted: #166534;
+  --color-accent-light: #22c55e;
+  --color-border: #c5e1d4;
+  --max-content: 72rem;
+  --section-py: 5rem;
+  /* Gradients */
+  --gradient-hero: linear-gradient(160deg, #0f5132 0%, #14532d 35%, #166534 70%, #15803d 100%);
+  --gradient-hero-soft: linear-gradient(180deg, rgba(15, 81, 50, 0.97) 0%, rgba(20, 83, 45, 0.95) 40%, rgba(22, 101, 52, 0.9) 100%);
+  --gradient-section: linear-gradient(180deg, transparent 0%, rgba(197, 225, 212, 0.3) 100%);
+  --gradient-accent: linear-gradient(135deg, #14532d 0%, #166534 50%, #15803d 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0a1410;
+    --color-surface: #0f2922;
+    --color-text: #e8f5f0;
+    --color-text-muted: #8fb8a8;
+    --color-accent: #22c55e;
+    --color-accent-muted: #4ade80;
+    --color-accent-light: #86efac;
+    --color-border: #1e3d34;
+    --gradient-hero: linear-gradient(160deg, #052e16 0%, #14532d 40%, #166534 100%);
+    --gradient-hero-soft: linear-gradient(180deg, rgba(5, 46, 22, 0.98) 0%, rgba(20, 83, 45, 0.95) 60%, rgba(22, 101, 52, 0.9) 100%);
+    --gradient-section: linear-gradient(180deg, transparent 0%, rgba(15, 41, 34, 0.5) 100%);
+    --gradient-accent: linear-gradient(135deg, #166534 0%, #22c55e 50%, #4ade80 100%);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-body antialiased;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-gradient-accent {
+    background-image: var(--gradient-accent);
+  }
+}
+
+/* Scroll-triggered fade (fallback when JS adds .in-view) */
+.animate-in-view {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-in-view.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-in-view.stagger-1 { transition-delay: 0.1s; }
+.animate-in-view.stagger-2 { transition-delay: 0.2s; }
+.animate-in-view.stagger-3 { transition-delay: 0.3s; }
+.animate-in-view.stagger-4 { transition-delay: 0.4s; }
